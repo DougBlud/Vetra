@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vetra - Simulador Comercial de Orçamentos de Rótulos</title>
+  <meta name="theme-color" content="#2e3192">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vetra">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" type="image/x-icon" href="/static/img/app_icon.ico">
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/static/img/app_logo.png">
+  <link rel="icon" type="image/png" href="/static/img/logo_icone.png">
+  <link rel="apple-touch-icon" href="/static/img/app_logo.png">
+</head>
+<body>
+  <!-- Cabeçalho Principal -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <img src="/static/img/logo_icone.png" alt="Vetra" class="logo-header-img">
+        <div>
+          <h1 class="logo-title">VETRA</h1>
+          <p class="logo-subtitle">Simulador Comercial de Rótulos & Gestão de Cotações</p>
+        </div>
+      </div>
+
+      <!-- Navegação por Abas -->
+      <nav class="nav-tabs" id="main-nav-tabs">
+        <button class="nav-btn active" data-tab="tab-orcamento" id="btn-tab-orcamento">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span> Simulador
+        </button>
+        <button class="nav-btn" data-tab="tab-historico" id="btn-tab-historico">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></span> Orçamentos Salvos
+          <span class="badge" id="badge-total-orcamentos">0</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-admin" id="btn-tab-admin" style="display: none;">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Administração
+        </button>
+      </nav>
+
+      <!-- Identificação do Usuário Logado & Botão Perfil & Botão Sair -->
+      <div class="user-session-box" id="user-session-box" style="display: none;">
+        <div class="user-info-pill" id="user-info-pill" onclick="window.abrirModalPerfil()" title="Clique para ver seu perfil ou alterar senha" style="cursor: pointer;">
+          <span class="user-icon" id="user-pill-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <div class="user-text-content">
+            <span class="user-name" id="user-pill-nome">Vendedor</span>
+            <span class="user-role-badge" id="user-pill-role">(Vendedor)</span>
+          </div>
+        </div>
+        <button type="button" class="btn-perfil" id="btn-perfil-usuario" onclick="window.abrirModalPerfil()" title="Alterar minha senha de acesso">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+          <span class="perfil-label">Alterar Senha</span>
+        </button>
+        <button type="button" class="btn-logout" id="btn-logout" onclick="window.fazerLogout()" title="Sair da sessão">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+          <span class="logout-label">Sair</span>
+        </button>
+      </div>
+
+      <!-- Status do Servidor Windows -->
+      <div class="server-status-badge" id="server-status-badge" title="Servidor Vetra conectado">
+        <span class="status-dot" id="server-status-dot"></span>
+        <span class="status-text" id="server-status-text">Servidor Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-container">
+
+    <!-- ========================================== -->
+    <!-- ABA 1: SIMULADOR COMERCIAL (VENDEDORES)   -->
+    <!-- ========================================== -->
+    <section id="tab-orcamento" class="tab-content active">
+      <div class="grid-orcamento">
+        
+        <!-- Formulário do Vendedor (Coluna Esquerda) -->
+        <div class="card card-form">
+          <div class="card-header">
+            <div>
+              <h2>SIMULADOR COMERCIAL DE RÓTULOS</h2>
+              <span class="hint">Visão Vendedor &middot; Cálculo exato e comparativo em tempo real</span>
+            </div>
+          </div>
+
+          <!-- Banner de Edição de Orçamento Existente -->
+          <div id="banner-edicao" class="banner-edicao" style="display: none;">
+            <div class="banner-edicao-info">
+              <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>
+              <div>
+                <strong>Modo Edição: <span id="banner-orc-numero">ORC-0000</span></strong>
+                <p>Alterações serão salvas neste orçamento ou você pode salvar como uma nova cotação.</p>
+              </div>
+            </div>
+            <button type="button" class="btn-action btn-sm btn-outline" id="btn-cancelar-edicao" onclick="window.cancelarEdicao()">
+              <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cancelar Edição
+            </button>
+          </div>
+
+          <form id="form-orcamento" onsubmit="event.preventDefault();">
+            <!-- Bloco 1: Identificação Comercial -->
+            <fieldset class="form-section">
+              <legend>Identificação Comercial</legend>
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label for="cliente_nome">Nome do Cliente / Empresa *</label>
+                  <input type="text" id="cliente_nome" placeholder="Ex: Cervejaria Artesanal Silva" required>
+                </div>
+                <div class="form-group flex-2">
+                  <label for="cliente_contato">Nome do Comprador / Contato *</label>
+                  <input type="text" id="cliente_contato" placeholder="Ex: Matheus (Depto Compras)" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="cliente_telefone">Telefone / WhatsApp 1 *</label>
+                  <input type="text" id="cliente_telefone" placeholder="(00) 00000-0000" required>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="cliente_telefone2">Telefone 2 / Contato</label>
+                  <input type="text" id="cliente_telefone2" placeholder="(00) 00000-0000">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="vendedor">Vendedor Responsável *</label>
+                  <select id="vendedor" required>
+                    <!-- Preenchido dinamicamente -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="descricao_produto">Descrição do Rótulo / Etiqueta *</label>
+                  <input type="text" id="descricao_produto" placeholder="Ex: Rótulo 100x50mm Cerveja IPA" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Bloco 2: Substrato (Materiais Reais da Planilha) -->
+            <fieldset class="form-section">
+              <legend>Substrato / Matéria-Prima</legend>
+              <div class="form-group">
+                <label for="material_id">Material Selecionado (Aba Preço Matéria) *</label>
+                <select id="material_id" required>
+                  <option value="">-- Selecione o Material --</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- Bloco 3: Dimensões Técnicas & Tiragem -->
+            <fieldset class="form-section">
+              <legend>Dimensões Técnicas & Tiragem</legend>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="altura_mm">Altura do Rótulo (mm) *</label>
+                  <input type="number" id="altura_mm" min="0" max="2000" step="1" value="0" placeholder="0" required>
+                  <small class="hint-inline" id="hint-folga-altura">+10mm de folga adicionada automaticamente</small>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="largura_mm">Largura do Rótulo (mm) *</label>
+                  <input type="number" id="largura_mm" min="0" max="2000" step="1" value="0" placeholder="0" required>
+                  <small class="hint-inline" id="hint-folga-largura">+10mm de folga adicionada automaticamente</small>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="qtd_modelos">Qtd. de Modelos / Artes *</label>
+                  <input type="number" id="qtd_modelos" min="0" max="100" step="1" value="0" placeholder="0" required>
+                  <small class="hint-inline" id="hint-custo-pre-impressao">R$ 10,00 por modelo (Pré-Impressão)</small>
+                </div>
+              </div>
+
+              <!-- Tiragem (Qtd. Rótulos) com atalhos rápidos -->
+              <div class="form-group mt-2">
+                <label for="tiragem">Tiragem (Quantidade de Rótulos) *</label>
+                <div class="quantidade-input-container">
+                  <input type="number" id="tiragem" min="0" max="10000000" step="100" value="0" placeholder="0" required>
+                  <div class="quick-qty-buttons">
+                    <button type="button" class="btn-qty" data-qty="1000">1k</button>
+                    <button type="button" class="btn-qty" data-qty="2500">2.5k</button>
+                    <button type="button" class="btn-qty" data-qty="5000">5k</button>
+                    <button type="button" class="btn-qty" data-qty="6000">6k</button>
+                    <button type="button" class="btn-qty" data-qty="10000">10k</button>
+                    <button type="button" class="btn-qty" data-qty="25000">25k</button>
+                    <button type="button" class="btn-qty" data-qty="50000">50k</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pistas (1 a 10) e Quantidade por Rolo (Campo Livre Numérico) -->
+              <div class="form-row mt-2">
+                <div class="form-group flex-1">
+                  <label for="pistas">Quantidade de Pistas (1 a 10) *</label>
+                  <select id="pistas" required>
+                    <option value="1">1 Pista</option>
+                    <option value="2">2 Pistas</option>
+                    <option value="3">3 Pistas</option>
+                    <option value="4">4 Pistas</option>
+                    <option value="5">5 Pistas</option>
+                    <option value="6">6 Pistas</option>
+                    <option value="7">7 Pistas</option>
+                    <option value="8">8 Pistas</option>
+                    <option value="9">9 Pistas</option>
+                    <option value="10">10 Pistas</option>
+                  </select>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="quantidade_por_rolo">Quantidade por Rolo</label>
+                  <input type="number" id="quantidade_por_rolo" min="0" step="1" value="" placeholder="Ex: 1000">
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Bloco 4: Acabamentos Complementares -->
+            <fieldset class="form-section">
+              <legend>Acabamentos Complementares</legend>
+              <div class="checkbox-cards-grid">
+                <label class="checkbox-card" for="chk_laminacao">
+                  <input type="checkbox" id="chk_laminacao">
+                  <div class="checkbox-card-content">
+                    <span class="chk-title">Laminação</span>
+                    <span class="chk-desc" id="lbl-custo-laminacao">R$ 2,80 / m²</span>
+                  </div>
+                </label>
+
+                <label class="checkbox-card" for="chk_verniz">
+                  <input type="checkbox" id="chk_verniz">
+                  <div class="checkbox-card-content">
+                    <span class="chk-title">Verniz</span>
+                    <span class="chk-desc" id="lbl-custo-verniz">R$ 2,05 / m²</span>
+                  </div>
+                </label>
+
+                <label class="checkbox-card" for="chk_hot_stamping">
+                  <input type="checkbox" id="chk_hot_stamping">
+                  <div class="checkbox-card-content">
+                    <span class="chk-title">Hot Stamping</span>
+                    <span class="chk-desc" id="lbl-custo-hot-stamping">R$ 11,30 / m²</span>
+                  </div>
+                </label>
+
+                <label class="checkbox-card" for="chk_serigrafia">
+                  <input type="checkbox" id="chk_serigrafia">
+                  <div class="checkbox-card-content">
+                    <span class="chk-title">Serigrafia</span>
+                    <span class="chk-desc" id="lbl-custo-serigrafia">R$ 2,05 / m²</span>
+                  </div>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Container de Itens Adicionais (Item 02, Item 03...) e Botão "+" -->
+            <div id="container-itens-adicionais" class="itens-adicionais-wrapper"></div>
+
+            <div class="add-item-bar">
+              <button type="button" class="btn-add-item-orcamento btn-disabled" id="btn-adicionar-item-orcamento" onclick="window.adicionarItemAdicional()" disabled title="Preencha os dados do cabeçalho do cliente e do item base para habilitar a adição de novos itens">
+                <span class="plus-icon"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Adicionar Novo Item ao Orçamento (+)
+              </button>
+              <small class="hint-inline hint-add-item-orcamento" id="hint-adicionar-item-orcamento">
+                Preencha o cabeçalho do cliente e todos os dados do item base para habilitar a adição de novos itens.
+              </small>
+            </div>
+
+            <!-- Bloco 5: Área de Cobrança, Tributação & Frete -->
+            <fieldset class="form-section">
+              <legend>Área de Cobrança, Entrega & Impostos</legend>
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label for="estado_destino">Estado de Entrega (UF) *</label>
+                  <select id="estado_destino" required>
+                    <option value="PR">PR - Paraná (Venda Interna - 0% ICMS)</option>
+                    <option value="SP">SP - São Paulo (12% ICMS)</option>
+                    <option value="SC">SC - Santa Catarina (12% ICMS)</option>
+                    <option value="RS">RS - Rio Grande do Sul (12% ICMS)</option>
+                    <option value="MG">MG - Minas Gerais (12% ICMS)</option>
+                    <option value="RJ">RJ - Rio de Janeiro (12% ICMS)</option>
+                    <option value="AC">AC - Acre (7% ICMS)</option>
+                    <option value="AL">AL - Alagoas (7% ICMS)</option>
+                    <option value="AP">AP - Amapá (7% ICMS)</option>
+                    <option value="AM">AM - Amazonas (7% ICMS)</option>
+                    <option value="BA">BA - Bahia (7% ICMS)</option>
+                    <option value="CE">CE - Ceará (7% ICMS)</option>
+                    <option value="DF">DF - Distrito Federal (7% ICMS)</option>
+                    <option value="ES">ES - Espírito Santo (7% ICMS)</option>
+                    <option value="GO">GO - Goiás (7% ICMS)</option>
+                    <option value="MA">MA - Maranhão (7% ICMS)</option>
+                    <option value="MT">MT - Mato Grosso (7% ICMS)</option>
+                    <option value="MS">MS - Mato Grosso do Sul (7% ICMS)</option>
+                    <option value="PA">PA - Pará (7% ICMS)</option>
+                    <option value="PB">PB - Paraíba (7% ICMS)</option>
+                    <option value="PE">PE - Pernambuco (7% ICMS)</option>
+                    <option value="PI">PI - Piauí (7% ICMS)</option>
+                    <option value="RN">RN - Rio Grande do Norte (7% ICMS)</option>
+                    <option value="RO">RO - Rondônia (7% ICMS)</option>
+                    <option value="RR">RR - Roraima (7% ICMS)</option>
+                    <option value="SE">SE - Sergipe (7% ICMS)</option>
+                    <option value="TO">TO - Tocantins (7% ICMS)</option>
+                  </select>
+                  <small class="hint-inline" id="hint-icms-aplicado">Alíquota ICMS: 0% (Venda Interna)</small>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="valor_frete">Valor do Frete (R$)</label>
+                  <input type="number" id="valor_frete" min="0" step="0.01" value="0.00" placeholder="0,00">
+                  <small class="hint-inline">Somado ao total e exibido na proposta</small>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="comissao_agencia">Comissão de Agência - CA (%)</label>
+                  <input type="number" id="comissao_agencia" min="0" max="100" step="0.1" value="" placeholder="Ex: 10 (Opcional)">
+                  <small class="hint-inline">Opcional · Somado antes dos impostos</small>
+                </div>
+              </div>
+              <div class="form-row mt-2">
+                <div class="form-group flex-1">
+                  <label for="condicoes_pagamento">Condições de Pagamento</label>
+                  <input type="text" id="condicoes_pagamento" value="28 dias">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="prazo_entrega">Prazo de Entrega</label>
+                  <input type="text" id="prazo_entrega" value="5 a 7 dias úteis">
+                </div>
+                <div class="form-group flex-2">
+                  <label for="observacoes">Observações Internas</label>
+                  <input type="text" id="observacoes" placeholder="Ex: Cliente fechando primeiro pedido">
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        <!-- Painel de Resultados & Comparativo (Coluna Direita) -->
+        <div class="card card-summary">
+          <div class="card-header">
+            <h2>Resultado & Cotações</h2>
+            <span class="live-calc-badge">Cálculo em Tempo Real</span>
+          </div>
+
+          <!-- Alerta Comercial de Limites de Metragem (m²) -->
+          <div id="banner-aviso-limite" class="banner-aviso-limite" style="display: none;">
+            <div class="banner-aviso-conteudo">
+              <span class="aviso-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <div>
+                <strong>Aviso Comercial - Limite de Metragem</strong>
+                <p id="texto-aviso-limite"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card de Destaque do Orçamento Recomendado (Fornecedor Recomendado) -->
+          <div class="winner-card" id="card-vencedor">
+            <div id="aviso-barreira-metragem" class="winner-aviso-minimo" style="display: none;">
+              <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></span>
+              <span id="texto-aviso-barreira">Essa metragem está acima do máximo permitido e deve ser solicitado um orçamento diretamente para o orçamentista.</span>
+            </div>
+
+            <div class="winner-badge">
+              <span id="res-badge-status-titulo">ORÇAMENTO RECOMENDADO</span>
+              <strong id="res-vencedor-nome">Aguardando especificações...</strong>
+            </div>
+
+            <div class="winner-prices">
+              <div class="winner-main-price">
+                <span class="winner-price-label">VALOR TOTAL DO ORÇAMENTO</span>
+                <div class="winner-price-val" id="res-valor-total">R$ 0,00</div>
+              </div>
+
+              <div class="winner-unit-price">
+                <span class="winner-price-label">PREÇO POR RÓTULO</span>
+                <div class="winner-unit-val" id="res-valor-rotulo">R$ 0,000 / un</div>
+              </div>
+            </div>
+
+            <!-- Detalhamento de Tributação, Fixo Máquina e Frete -->
+            <div class="winner-breakdown-row" id="res-breakdown-row">
+              <div class="breakdown-item">Subtotal: <strong id="res-breakdown-subtotal">R$ 0,00</strong></div>
+              <div class="breakdown-item" id="res-breakdown-box-ca" style="display: none;">CA (<span id="res-breakdown-ca-perc">0%</span>): <strong id="res-breakdown-ca-val">R$ 0,00</strong></div>
+              <div class="breakdown-item">ICMS (<span id="res-breakdown-uf-aliq">PR 0%</span>): <strong id="res-breakdown-icms">R$ 0,00</strong></div>
+              <div class="breakdown-item" id="res-breakdown-box-maquina-fixa" style="display: none;">Fixo Máquina: <strong id="res-breakdown-maquina-fixa">R$ 0,00</strong></div>
+              <div class="breakdown-item">Frete: <strong id="res-breakdown-frete">R$ 0,00</strong></div>
+            </div>
+
+            <div class="winner-details-row">
+              <div>Material: <strong id="res-vencedor-mat-m2">R$ 0,00/m²</strong></div>
+              <div>Custo Total: <strong id="res-vencedor-total-m2">R$ 0,00/m²</strong></div>
+            </div>
+          </div>
+
+          <!-- Métricas de Cálculo da Planilha -->
+          <div class="tech-metrics">
+            <h3>Métricas Técnicas da Planilha</h3>
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <span class="metric-title">Área Unitária c/ Folga</span>
+                <span class="metric-val" id="res-area-unitaria">0,0000 m²</span>
+                <small class="metric-sub" id="res-dimensoes-folga">(0 × 0 mm)</small>
+              </div>
+              <div class="metric-item">
+                <span class="metric-title">Área Total de Material</span>
+                <span class="metric-val" id="res-area-total">0,00 m²</span>
+                <small class="metric-sub" id="res-tiragem-resumo">0 rótulos</small>
+              </div>
+              <div class="metric-item">
+                <span class="metric-title">Custo Máquina / m²</span>
+                <span class="metric-val" id="res-custo-maquina">R$ 0,00</span>
+                <small class="metric-sub" id="res-faixa-maquina">Metragem: 0 m²</small>
+              </div>
+              <div class="metric-item">
+                <span class="metric-title">Acabamentos / m²</span>
+                <span class="metric-val" id="res-custo-acabamentos">R$ 0,00</span>
+                <small class="metric-sub">Soma opcionais</small>
+              </div>
+              <div class="metric-item full-width">
+                <span class="metric-title">Pré-Impressão Total</span>
+                <span class="metric-val" id="res-pre-impressao">R$ 0,00</span>
+                <small class="metric-sub" id="res-qtd-modelos-texto">0 artes</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabela Comparativa Automática por Fornecedor -->
+          <div class="fornecedores-comparativo-section">
+            <div class="comparativo-header">
+              <h3>Comparativo por Fornecedor</h3>
+              <span class="hint-small">Valores calculados automaticamente</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="comparativo-table" id="tabela-comparativo">
+                <thead>
+                  <tr>
+                    <th>Fornecedor</th>
+                    <th>Mat. / m²</th>
+                    <th>Total / m²</th>
+                    <th>VALOR TOTAL</th>
+                    <th>R$ / Rótulo</th>
+                    <th>Situação</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-comparativo-body">
+                  <!-- Linhas preenchidas dinamicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Botões de Ação para o Vendedor -->
+          <div class="action-buttons-group">
+            <button type="button" class="btn-action btn-primary" id="btn-salvar-orcamento">
+              <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> Salvar Orçamento
+            </button>
+            <button type="button" class="btn-action btn-warning" id="btn-atualizar-orcamento" style="display: none;" onclick="window.salvarAlteracoesOrcamentoAtual()">
+              <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> Salvar Alterações (<span id="btn-atualizar-numero">ORC</span>)
+            </button>
+
+            <div class="secondary-actions-row">
+              <button type="button" class="btn-action btn-secondary" id="btn-copiar-whatsapp" onclick="window.copiarWhatsApp()" title="Copia texto comercial formatado pronto para WhatsApp">
+                <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span> WhatsApp
+              </button>
+              <button type="button" class="btn-action btn-secondary" id="btn-baixar-pdf-simulador" onclick="window.baixarPdfCalculoAtual()" title="Baixar proposta comercial oficial em PDF">
+                <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span> Baixar PDF
+              </button>
+              <button type="button" class="btn-action btn-secondary" id="btn-imprimir-proposta" title="Imprimir proposta pelo navegador">
+                <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span> Imprimir
+              </button>
+              <button type="button" class="btn-action btn-outline" id="btn-limpar-form" title="Limpar formulário para novo orçamento">
+                <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span> Limpar
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ABA 2: ORÇAMENTOS SALVOS (HISTÓRICO CRUD)  -->
+    <!-- ========================================== -->
+    <section id="tab-historico" class="tab-content">
+      <div class="card">
+        <div class="card-header flex-header">
+          <div>
+            <h2 id="titulo-historico">Meus Orçamentos (Vendedor: <span id="lbl-vendedor-ativo">Carregando...</span>)</h2>
+            <span class="hint" id="subtitulo-historico">Visualizando apenas os orçamentos do vendedor configurado neste terminal</span>
+          </div>
+          <div class="header-tools">
+            <button class="btn-action btn-sm btn-outline" id="btn-exportar-csv">
+              <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span> Exportar CSV
+            </button>
+            <button class="btn-action btn-sm btn-primary" id="btn-novo-orcamento-atalho">
+              <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Nova Simulação
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros e Busca Rápida -->
+        <div class="filter-bar">
+          <div class="search-input-wrapper">
+            <span class="search-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input type="text" id="filtro-busca" placeholder="Buscar por N° da OS, cliente, número, produto...">
+          </div>
+          <!-- Filtro exclusivo para Administrador (permite ver todos ou filtrar por qualquer vendedor) -->
+          <div class="filter-select-wrapper" id="wrapper-filtro-vendedor-admin" style="display: none;">
+            <label for="filtro-vendedor-admin">Vendedor:</label>
+            <select id="filtro-vendedor-admin" class="select-admin-vendedor">
+              <option value="Todos">Todos os Vendedores (Panorama Geral)</option>
+            </select>
+          </div>
+          <div class="filter-select-wrapper">
+            <label for="filtro-status">Status:</label>
+            <select id="filtro-status">
+              <option value="Todos">Todos os Status</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Aprovado">Aprovado pelo Cliente</option>
+              <option value="Em Produção">Em Produção</option>
+              <option value="Finalizado">Finalizado</option>
+              <option value="Reprovado">Reprovado</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabela de Orçamentos -->
+        <div class="table-responsive">
+          <table class="data-table" id="tabela-orcamentos">
+            <thead>
+              <tr>
+                <th>N° da OS</th>
+                <th>Número Orç.</th>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Descrição do Rótulo</th>
+                <th>Material</th>
+                <th>Tiragem</th>
+                <th>UF / ICMS</th>
+                <th>Frete</th>
+                <th>Fornecedor Recomendado</th>
+                <th>Total (R$)</th>
+                <th>R$ / Rótulo</th>
+                <th>Vendedor</th>
+                <th>Status</th>
+                <th class="text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-orcamentos-body">
+              <tr>
+                <td colspan="15" class="text-center py-4">Carregando orçamentos...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ABA 3: ADMINISTRAÇÃO (CRUD ADMIN)          -->
+    <!-- ========================================== -->
+    <section id="tab-admin" class="tab-content">
+      <!-- Painel Administrativo com Acesso Direto para Administrador Autenticado -->
+      <div id="admin-panel" class="admin-panel">
+        <!-- Sub-navegação do Admin -->
+        <div class="admin-subnav">
+          <button class="subnav-btn active" data-subtab="admin-materiais">
+            <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Materiais (Matriz)
+          </button>
+          <button class="subnav-btn" data-subtab="admin-fornecedores">
+            <svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="12"/><line x1="15" y1="22" x2="15" y2="12"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/></svg> Fornecedores
+          </button>
+          <button class="subnav-btn" data-subtab="admin-maquina">
+            <svg class="ui-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Escala de Preços
+          </button>
+          <button class="subnav-btn" data-subtab="admin-limites">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Limites Comerciais
+          </button>
+          <button class="subnav-btn" data-subtab="admin-parametros">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Parâmetros e Serviços
+          </button>
+          <button class="subnav-btn" data-subtab="admin-vendedores">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Vendedores
+          </button>
+          <button class="subnav-btn" data-subtab="admin-icms">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> ICMS por Estado
+          </button>
+          <button class="subnav-btn" data-subtab="admin-historico">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Auditoria
+          </button>
+        </div>
+
+        <!-- SUB-ABA ADMIN 1: MATERIAIS / PREÇO MATÉRIA (MATRIZ POR FORNECEDOR) -->
+        <div id="admin-materiais" class="subtab-content active">
+          <div class="card">
+            <div class="card-header flex-header">
+              <div>
+                <h2>Gerenciamento da Aba 'Preço Matéria'</h2>
+                <span class="hint">Matriz de materiais com os preços por m² de cada fornecedor. Arraste qualquer linha para organizar a sequência que os vendedores verão no simulador.</span>
+              </div>
+              <button class="btn-action btn-sm btn-primary" id="btn-abrir-modal-novo-material">
+                <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Novo Material
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="tabela-materiais-admin">
+                <thead id="thead-materiais-admin">
+                  <!-- Cabeçalho dinâmico com colunas de todos os fornecedores -->
+                </thead>
+                <tbody id="lista-materiais-admin-body">
+                  <!-- Preenchido dinamicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA ADMIN 2: FORNECEDORES -->
+        <div id="admin-fornecedores" class="subtab-content">
+          <div class="card">
+            <div class="card-header flex-header">
+              <div>
+                <h2>Gerenciamento de Fornecedores</h2>
+                <span class="hint">Cadastre novos fornecedores (novas colunas de cotação aparecerão na matriz)</span>
+              </div>
+              <button class="btn-action btn-sm btn-primary" id="btn-abrir-modal-novo-fornecedor">
+                <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Novo Fornecedor
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fornecedor</th>
+                    <th>Contato</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Status</th>
+                    <th class="text-center">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-fornecedores-admin-body">
+                  <!-- Preenchido dinamicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA ADMIN 3: ESCALA DE CUSTOS POR VOLUME (MÁQUINA & ACABAMENTOS) -->
+        <div id="admin-maquina" class="subtab-content">
+          <div class="card">
+            <div class="card-header flex-header">
+              <div>
+                <h2>Escala de Preços por Metragem (Máquina & Acabamentos)</h2>
+                <span class="hint">Tabela oficial de faixas de volume (m²) e valores unitários em R$/m² para máquina e todos os acabamentos</span>
+              </div>
+              <button class="btn-action btn-sm btn-primary" id="btn-abrir-modal-nova-faixa">
+                <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Nova Faixa
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Faixa</th>
+                    <th>Até (m²)</th>
+                    <th>Máquina (R$/m²)</th>
+                    <th>Fixo Máquina (R$)</th>
+                    <th>Laminação (R$/m²)</th>
+                    <th>Verniz (R$/m²)</th>
+                    <th>Hot Stamping (R$/m²)</th>
+                    <th>Serigrafia (R$/m²)</th>
+                    <th class="text-center">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-faixas-maquina-body">
+                  <!-- Preenchido dinamicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA ADMIN: LIMITES COMERCIAIS DE METRAGEM (m²) -->
+        <div id="admin-limites" class="subtab-content">
+          <div class="card">
+            <div class="card-header">
+              <h2>Limites Comerciais de Metragem (m²)</h2>
+              <span class="hint" id="admin-limites-header-hint">Configure a metragem mínima recomendada e a barreira máxima para orçamentos automáticos (acima do limite configurado requer orçamento com o orçamentista)</span>
+            </div>
+
+            <form id="form-limites-m2" onsubmit="event.preventDefault(); window.salvarLimitesM2();">
+              <div class="params-grid">
+                <div class="param-box">
+                  <h3>Metragem Mínima Permitida</h3>
+                  <div class="form-group">
+                    <label for="cfg_limite_min_m2">Metragem Mínima (m²) *</label>
+                    <input type="number" id="cfg_limite_min_m2" step="0.5" min="0.1" value="5" required>
+                    <small class="hint-inline" id="hint-cfg-limite-min">Padrão: 5,0 m² &middot; Dispara aviso comercial no simulador caso a metragem calculada seja inferior.</small>
+                  </div>
+                </div>
+
+                <div class="param-box">
+                  <h3 id="admin-limite-max-box-title">Metragem Máxima Permitida (Barreira com Orçamentista)</h3>
+                  <div class="form-group">
+                    <label for="cfg_limite_max_m2">Metragem Máxima Permitida (m²) *</label>
+                    <input type="number" id="cfg_limite_max_m2" step="0.5" min="1.0" value="101" required>
+                    <small class="hint-inline" id="hint-cfg-limite-max">Padrão: 101,0 m² &middot; Dispara aviso de metragem máxima no simulador (salvamento e PDF permanecem liberados ao vendedor).</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer mt-4">
+                <button type="submit" class="btn-action btn-primary">
+                  <svg class="ui-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Salvar Limites Comerciais
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SUB-ABA ADMIN 4: ACABAMENTOS & PARÂMETROS -->
+        <div id="admin-parametros" class="subtab-content">
+          <div class="card">
+            <div class="card-header">
+              <h2>Custos de Acabamentos, Serviços & Parâmetros</h2>
+              <span class="hint">Valores unitários da planilha para opcionais e pré-impressão</span>
+            </div>
+
+            <form id="form-parametros" onsubmit="event.preventDefault(); window.salvarParametros();">
+              <div class="params-grid">
+                
+                <div class="param-box">
+                  <h3>Acabamentos Complementares</h3>
+                  <div class="form-group">
+                    <label for="cfg_custo_laminacao_m2">Custo Laminação (R$ / m²)</label>
+                    <input type="number" id="cfg_custo_laminacao_m2" step="0.05" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg_custo_verniz_m2">Custo Verniz (R$ / m²)</label>
+                    <input type="number" id="cfg_custo_verniz_m2" step="0.05" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg_custo_hot_stamping_m2">Custo Hot Stamping (R$ / m²)</label>
+                    <input type="number" id="cfg_custo_hot_stamping_m2" step="0.05" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg_custo_serigrafia_m2">Custo Serigrafia (R$ / m²)</label>
+                    <input type="number" id="cfg_custo_serigrafia_m2" step="0.05" required>
+                  </div>
+                  <small class="hint-inline">Valores de referência padrão &middot; Para a cobrança escalonada por volume, configure na aba "Escala de Preços".</small>
+                </div>
+
+                <div class="param-box">
+                  <h3>Serviços & Folga Técnica</h3>
+                  <div class="form-group">
+                    <label for="cfg_custo_pre_impressao_modelo">Custo Pré-Impressão por Modelo (R$)</label>
+                    <input type="number" id="cfg_custo_pre_impressao_modelo" step="0.5" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg_folga_padrao_mm">Folga Técnica na Altura e Largura (mm)</label>
+                    <input type="number" id="cfg_folga_padrao_mm" step="1" required>
+                  </div>
+                </div>
+
+                <div class="param-box">
+                  <h3>Segurança do Sistema</h3>
+                  <div class="form-group">
+                    <label for="cfg_senha_admin">Senha de Acesso do Administrador</label>
+                    <div class="password-input-wrapper">
+                      <input type="password" id="cfg_senha_admin" required autocomplete="new-password">
+                      <button type="button" class="btn-toggle-password" onclick="window.toggleVisibilidadeSenha('cfg_senha_admin', this)" title="Ver/ocultar senha"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="form-footer mt-4">
+                <button type="submit" class="btn-action btn-primary">
+                  <svg class="ui-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Salvar Parâmetros e Custos
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SUB-ABA ADMIN 5: VENDEDORES -->
+        <div id="admin-vendedores" class="subtab-content">
+          <div class="card">
+            <div class="card-header flex-header">
+              <div>
+                <h2>Equipe de Vendedores</h2>
+                <span class="hint">Gerencie os vendedores cadastrados que aparecem no simulador</span>
+              </div>
+              <button class="btn-action btn-sm btn-primary" id="btn-novo-vendedor">
+                <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Cadastrar Vendedor
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table tabela-vendedores-admin">
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th class="th-col-senha">Senha</th>
+                    <th class="text-center th-col-status">Status</th>
+                    <th class="text-center th-col-acoes">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-vendedores-admin-body">
+                  <!-- Preenchido dinamicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA ADMIN 6: ICMS POR ESTADO -->
+        <div id="admin-icms" class="subtab-content">
+          <div class="card">
+            <div class="card-header flex-header">
+              <div>
+                <h2>Alíquotas de ICMS por Estado de Destino</h2>
+                <span class="hint">Alíquotas interestaduais de ICMS aplicadas automaticamente ao selecionar a UF de entrega</span>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="tabela-icms-admin">
+                <thead>
+                  <tr>
+                    <th>UF</th>
+                    <th>Nome do Estado</th>
+                    <th>Alíquota ICMS (%)</th>
+                    <th>Regra Fiscal</th>
+                    <th class="text-center">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-icms-admin-body">
+                  <!-- Preenchido dinamicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA ADMIN: HISTÓRICO DE ALTERAÇÕES DO ADMIN (AUDITORIA ANTES E DEPOIS) -->
+        <div id="admin-historico" class="subtab-content">
+          <div class="card">
+            <div class="card-header flex-header">
+              <div>
+                <h2>Registro de Auditoria Administrativa</h2>
+                <span class="hint">Registro detalhado de todas as alterações feitas no programa com data, hora, usuário e comparação de Antes e Depois</span>
+              </div>
+              <div class="header-actions-group">
+                <button type="button" class="btn-action btn-outline btn-sm" onclick="window.carregarHistoricoAdmin(true)">
+                  <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Atualizar
+                </button>
+              </div>
+            </div>
+
+            <!-- Barra de Filtros e Busca -->
+            <div class="filtros-historico-bar">
+              <div class="form-group filtro-item">
+                <label for="filtro-historico-modulo">Filtrar por Módulo</label>
+                <select id="filtro-historico-modulo" onchange="window.filtrarHistoricoAdmin()">
+                  <option value="Todos">Todos os Módulos</option>
+                  <option value="Materiais">Materiais</option>
+                  <option value="Fornecedores">Fornecedores</option>
+                  <option value="Escala de Preços">Escala de Preços</option>
+                  <option value="Limites">Limites Comerciais</option>
+                  <option value="Parâmetros & Serviços">Parâmetros e Serviços</option>
+                  <option value="ICMS por Estado">ICMS por Estado</option>
+                  <option value="Vendedores">Vendedores</option>
+                  <option value="Segurança">Segurança</option>
+                </select>
+              </div>
+              <div class="form-group filtro-item flex-grow">
+                <label for="busca-historico-texto">Buscar por Campo, Item ou Valor</label>
+                <input type="text" id="busca-historico-texto" placeholder="Digite para buscar em tempo real..." oninput="window.filtrarHistoricoAdmin()">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="tabela-historico-admin">
+                <thead>
+                  <tr>
+                    <th style="width: 145px;">Data e Hora</th>
+                    <th style="width: 135px;">Módulo</th>
+                    <th style="width: 105px;">Ação</th>
+                    <th>O que foi modificado</th>
+                    <th style="width: 220px;">Antes</th>
+                    <th style="width: 220px;">Depois</th>
+                    <th style="width: 110px;">Usuário</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-historico-admin-body">
+                  <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">Carregando histórico de alterações...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: DETALHES DA PROPOSTA / COTAÇÃO      -->
+  <!-- ========================================== -->
+  <div id="modal-proposta" class="modal-overlay">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 id="modal-proposta-titulo">Proposta Comercial</h3>
+        <button class="btn-close" onclick="window.fecharModal('modal-proposta')">&times;</button>
+      </div>
+      <div class="modal-body printable-area" id="modal-proposta-conteudo">
+        <!-- Conteúdo preenchido pelo JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-action btn-outline" onclick="window.carregarPropostaDoModalNoFormulario()">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Carregar no Simulador
+        </button>
+        <button class="btn-action btn-secondary" onclick="window.copiarPropostaDoModal()">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Copiar para WhatsApp
+        </button>
+        <button class="btn-action btn-success" id="btn-baixar-pdf-modal" onclick="window.baixarPdfPropostaModal()">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Baixar PDF
+        </button>
+        <button class="btn-action btn-primary" onclick="window.imprimirPropostaModal()">
+          <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir Proposta
+        </button>
+        <button class="btn-action btn-outline" onclick="window.visualizarPropostaNovaJanela()" title="Abrir proposta em nova janela para visualização e impressão em tela cheia">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Abrir em Nova Janela
+        </button>
+        <button class="btn-action btn-outline" onclick="window.fecharModal('modal-proposta')">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ATUALIZAR STATUS DO ORÇAMENTO       -->
+  <!-- ========================================== -->
+  <div id="modal-status" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Atualizar Orçamento</h3>
+        <button class="btn-close" onclick="window.fecharModal('modal-status')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-atualizar-status" onsubmit="event.preventDefault(); window.salvarAtualizacaoStatus();">
+          <input type="hidden" id="edit-orc-id">
+          <div class="form-group">
+            <label for="edit-orc-status">Novo Status:</label>
+            <select id="edit-orc-status">
+              <option value="Pendente">Pendente</option>
+              <option value="Aprovado">Aprovado pelo Cliente</option>
+              <option value="Em Produção">Em Produção</option>
+              <option value="Finalizado">Finalizado / Entregue</option>
+              <option value="Reprovado">Reprovado / Perdido</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-orc-obs">Observações / Motivo:</label>
+            <textarea id="edit-orc-obs" rows="3" placeholder="Ex: Cliente aprovou o lote de 6.000 un"></textarea>
+          </div>
+          <div class="modal-footer px-0 pb-0">
+            <button type="submit" class="btn-action btn-primary">Salvar Alterações</button>
+            <button type="button" class="btn-action btn-outline" onclick="window.fecharModal('modal-status')">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADICIONAR / EDITAR MATERIAL (ADMIN) -->
+  <!-- ========================================== -->
+  <div id="modal-material" class="modal-overlay">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 id="modal-material-titulo">Novo Material (Preço Matéria)</h3>
+        <button class="btn-close" onclick="window.fecharModal('modal-material')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-material" onsubmit="event.preventDefault(); window.salvarMaterial();">
+          <input type="hidden" id="mat-id">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="mat-nome">Nome do Material *</label>
+              <input type="text" id="mat-nome" placeholder="Ex: BOPP Metalizado Acrilico" required>
+            </div>
+            <div class="form-group flex-1">
+              <label for="mat-referencia">Referência / Código</label>
+              <input type="text" id="mat-referencia" placeholder="Ex: BMA-01">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="mat-nome-amigavel">Nome Amigável / Descrição Comercial</label>
+              <input type="text" id="mat-nome-amigavel" placeholder="Ex: BOPP Metalizado Acrílico Prata">
+            </div>
+            <div class="form-group flex-1">
+              <label for="mat-ordem">Sequência (Ordem)</label>
+              <input type="number" id="mat-ordem" min="1" step="1" placeholder="1">
+            </div>
+            <div class="form-group flex-1">
+              <label for="mat-ativo">Status</label>
+              <select id="mat-ativo">
+                <option value="1">Ativo</option>
+                <option value="0">Inativo</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Preços de Cada Fornecedor (R$ / m²) -->
+          <div class="form-section mt-3">
+            <legend>Preços por Fornecedor (R$ / m²)</legend>
+            <span class="hint">Informe o valor para cada fornecedor. Deixe 0 se o fornecedor não fornecer o material.</span>
+            <div class="precos-fornecedores-grid" id="container-precos-fornecedores">
+              <!-- Gerado dinamicamente para todos os fornecedores -->
+            </div>
+          </div>
+
+          <div class="form-group mt-3">
+            <label for="mat-obs">Observações</label>
+            <input type="text" id="mat-obs" placeholder="Ex: Indicado para rótulos de cosméticos e bebidas nobres">
+          </div>
+          <div class="modal-footer px-0 pb-0">
+            <button type="submit" class="btn-action btn-primary">Salvar Material</button>
+            <button type="button" class="btn-action btn-outline" onclick="window.fecharModal('modal-material')">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADICIONAR / EDITAR FORNECEDOR       -->
+  <!-- ========================================== -->
+  <div id="modal-fornecedor" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-fornecedor-titulo">Novo Fornecedor</h3>
+        <button class="btn-close" onclick="window.fecharModal('modal-fornecedor')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-fornecedor" onsubmit="event.preventDefault(); window.salvarFornecedor();">
+          <input type="hidden" id="forn-id">
+          <div class="form-group">
+            <label for="forn-nome">Nome da Empresa Fornecedora *</label>
+            <input type="text" id="forn-nome" placeholder="Ex: Técnia, Fedregoni, Arclad, Fasson, UPG" required>
+          </div>
+          <div class="form-group">
+            <label for="forn-contato">Pessoa de Contato / Representante</label>
+            <input type="text" id="forn-contato" placeholder="Ex: João Silva">
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="forn-telefone">Telefone / WhatsApp</label>
+              <input type="text" id="forn-telefone" placeholder="(00) 0000-0000">
+            </div>
+            <div class="form-group flex-1">
+              <label for="forn-email">E-mail</label>
+              <input type="email" id="forn-email" placeholder="vendas@fornecedor.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="forn-obs">Observações</label>
+            <textarea id="forn-obs" rows="2" placeholder="Ex: Condições comerciais e prazos"></textarea>
+          </div>
+          <div class="modal-footer px-0 pb-0">
+            <button type="submit" class="btn-action btn-primary">Salvar Fornecedor</button>
+            <button type="button" class="btn-action btn-outline" onclick="window.fecharModal('modal-fornecedor')">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADICIONAR / EDITAR FAIXA DE PREÇOS -->
+  <!-- ========================================== -->
+  <div id="modal-faixa" class="modal-overlay">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 id="modal-faixa-titulo">Faixa de Preços (Máquina & Acabamentos)</h3>
+        <button class="btn-close" onclick="window.fecharModal('modal-faixa')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-faixa" onsubmit="event.preventDefault(); window.salvarFaixaMaquina();">
+          <input type="hidden" id="faixa-id">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="faixa-ate-m2">Metragem Máxima da Faixa (m²) *</label>
+              <input type="number" id="faixa-ate-m2" step="0.1" min="0.1" placeholder="Ex: 6.0" required>
+            </div>
+            <div class="form-group flex-2">
+              <label for="faixa-descricao">Descrição / Rótulo da Faixa</label>
+              <input type="text" id="faixa-descricao" placeholder="Ex: Até 6 m²">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="faixa-custo-m2">Preço Máquina (R$ / m²) *</label>
+              <input type="number" id="faixa-custo-m2" step="0.01" min="0.01" placeholder="Ex: 69.97" required>
+            </div>
+            <div class="form-group flex-1">
+              <label for="faixa-valor-fixo-maquina">Preço Fixo da Máquina (R$)</label>
+              <input type="number" id="faixa-valor-fixo-maquina" step="0.5" min="0" placeholder="Ex: 100.00" value="0.00">
+            </div>
+            <div class="form-group flex-1">
+              <label for="faixa-custo-laminacao">Preço Laminação (R$ / m²)</label>
+              <input type="number" id="faixa-custo-laminacao" step="0.01" min="0" placeholder="Ex: 20.87">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="faixa-custo-verniz">Preço Verniz (R$ / m²)</label>
+              <input type="number" id="faixa-custo-verniz" step="0.01" min="0" placeholder="Ex: 2.01">
+            </div>
+            <div class="form-group flex-1">
+              <label for="faixa-custo-hot">Preço Hot Stamping (R$ / m²)</label>
+              <input type="number" id="faixa-custo-hot" step="0.01" min="0" placeholder="Ex: 36.63">
+            </div>
+            <div class="form-group flex-1">
+              <label for="faixa-custo-serigrafia">Preço Serigrafia (R$ / m²)</label>
+              <input type="number" id="faixa-custo-serigrafia" step="0.01" min="0" placeholder="Ex: 2.01">
+            </div>
+          </div>
+          <div class="modal-footer px-0 pb-0">
+            <button type="submit" class="btn-action btn-primary">Salvar Faixa</button>
+            <button type="button" class="btn-action btn-outline" onclick="window.fecharModal('modal-faixa')">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADICIONAR / EDITAR VENDEDOR         -->
+  <!-- ========================================== -->
+  <div id="modal-vendedor" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-vendedor-titulo">Novo Vendedor</h3>
+        <button class="btn-close" onclick="window.fecharModal('modal-vendedor')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-vendedor" onsubmit="event.preventDefault(); window.salvarVendedor();">
+          <input type="hidden" id="vend-id">
+          <div class="form-group">
+            <label for="vend-nome">Nome Completo do Vendedor *</label>
+            <input type="text" id="vend-nome" placeholder="Ex: Lucas Silva" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="vend-email">E-mail</label>
+              <input type="email" id="vend-email" placeholder="vendedor@vetra.app">
+            </div>
+            <div class="form-group flex-1">
+              <label for="vend-telefone">Telefone / WhatsApp</label>
+              <input type="text" id="vend-telefone" placeholder="(41) 99999-0000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="vend-senha" id="lbl-vend-senha">Senha de Acesso *</label>
+              <div class="password-input-wrapper">
+                <input type="password" id="vend-senha" placeholder="Senha do vendedor (padrão: 123456)" autocomplete="new-password">
+                <button type="button" class="btn-toggle-password" onclick="window.toggleVisibilidadeSenha('vend-senha', this)" title="Ver/ocultar senha"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+              <small class="hint-inline" id="hint-vend-senha">Senha inicial padrão: 123456</small>
+            </div>
+            <div class="form-group flex-1">
+              <label for="vend-ativo">Status do Vendedor</label>
+              <select id="vend-ativo">
+                <option value="1">Ativo (visível no simulador)</option>
+                <option value="0">Inativo</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer px-0 pb-0">
+            <button type="submit" class="btn-action btn-primary">Salvar Vendedor</button>
+            <button type="button" class="btn-action btn-outline" onclick="window.fecharModal('modal-vendedor')">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: MEU PERFIL & ALTERAR SENHA          -->
+  <!-- ========================================== -->
+  <div id="modal-perfil-usuario" class="modal-overlay" style="display: none;">
+    <div class="modal-box modal-box-md">
+      <div class="modal-header">
+        <h3 style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Meu Perfil e Alteração de Senha
+        </h3>
+        <button type="button" class="btn-close" onclick="window.fecharModal('modal-perfil-usuario')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Identificação do Usuário Conectado -->
+        <div class="perfil-usuario-info-card">
+          <div class="perfil-info-item">
+            <span class="perfil-info-label">Nome / Usuário</span>
+            <span id="perfil-info-nome" class="perfil-info-val">Carregando...</span>
+          </div>
+          <div class="perfil-info-item">
+            <span class="perfil-info-label">Perfil de Acesso</span>
+            <span id="perfil-info-role" class="user-role-badge">Vendedor</span>
+          </div>
+          <div class="perfil-info-item" id="perfil-info-box-email">
+            <span class="perfil-info-label">E-mail Cadastrado</span>
+            <span id="perfil-info-email" class="perfil-info-val">-</span>
+          </div>
+        </div>
+
+        <div style="margin: 1.25rem 0 1rem 0; border-top: 1px solid var(--border-color);"></div>
+
+        <!-- Formulário de Alteração de Senha -->
+        <form id="form-perfil-senha" onsubmit="event.preventDefault(); window.submeterAlteracaoSenhaPerfil();">
+          <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Alterar Senha de Acesso
+          </h4>
+          <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 1rem;">
+            Informe sua senha atual para confirmação e defina uma nova senha de no mínimo 4 dígitos.
+          </p>
+
+          <!-- Alerta de Status / Erro do Perfil -->
+          <div id="perfil-alerta-status" class="login-alert" style="display: none; margin-bottom: 1rem;">
+            <span class="icon" id="perfil-alerta-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+            <span id="perfil-alerta-texto">Mensagem de aviso</span>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="perfil-senha-antiga">Senha Antiga / Atual *</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="perfil-senha-antiga" placeholder="Digite sua senha atual" required autocomplete="current-password">
+              <button type="button" class="btn-toggle-password" onclick="window.toggleVisibilidadeSenha('perfil-senha-antiga', this)" title="Ver/ocultar senha"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="perfil-senha-nova">Nova Senha *</label>
+              <div class="password-input-wrapper">
+                <input type="password" id="perfil-senha-nova" placeholder="Nova senha (mínimo 4 caracteres)" required minlength="4" autocomplete="new-password">
+                <button type="button" class="btn-toggle-password" onclick="window.toggleVisibilidadeSenha('perfil-senha-nova', this)" title="Ver/ocultar senha"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+            </div>
+            <div class="form-group flex-1">
+              <label for="perfil-senha-confirma">Confirmar Nova Senha *</label>
+              <div class="password-input-wrapper">
+                <input type="password" id="perfil-senha-confirma" placeholder="Repita a nova senha" required minlength="4" autocomplete="new-password">
+                <button type="button" class="btn-toggle-password" onclick="window.toggleVisibilidadeSenha('perfil-senha-confirma', this)" title="Ver/ocultar senha"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer px-0 pb-0 mt-3" style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+            <button type="button" class="btn-action btn-outline" onclick="window.fecharModal('modal-perfil-usuario')">Cancelar</button>
+            <button type="submit" class="btn-action btn-primary" id="btn-submit-alterar-senha">
+              <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> Salvar Nova Senha
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TELA / MODAL DE LOGIN PRINCIPAL DO SISTEMA -->
+  <!-- ========================================== -->
+  <div id="modal-login-sistema" class="login-system-overlay">
+    <div class="login-system-card">
+      <div class="login-system-header">
+        <div class="login-brand">
+          <img src="/static/img/logo_icone.png" alt="Vetra" class="login-brand-img">
+          <div>
+            <h2 class="login-brand-title">VETRA</h2>
+            <p class="login-brand-subtitle">Simulador Comercial & Gestão de Cotações</p>
+          </div>
+        </div>
+        <p class="login-instruction">Digite seu usuário e senha para acessar o programa:</p>
+      </div>
+
+      <!-- Seletor de Perfil (Vendedor vs Administrador) -->
+      <div class="login-profile-tabs">
+        <button type="button" class="login-tab-btn active" id="tab-btn-vendedor" onclick="window.alternarPerfilLogin('vendedor')">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Vendedor
+        </button>
+        <button type="button" class="login-tab-btn" id="tab-btn-admin" onclick="window.alternarPerfilLogin('admin')">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> Administrador
+        </button>
+      </div>
+
+      <!-- Alerta de Erro de Login -->
+      <div id="login-alerta-erro" class="login-alert" style="display: none;">
+        <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+        <span id="login-alerta-texto">Usuário ou senha inválidos.</span>
+      </div>
+
+      <!-- Formulário de Login: Vendedor -->
+      <form id="form-login-vendedor-novo" onsubmit="event.preventDefault(); window.submeterLoginVendedor();">
+        <div class="form-group mb-3">
+          <label for="login-vendedor-input" id="lbl-login-vendedor">Nome do Vendedor / E-mail *</label>
+          <input type="text" id="login-vendedor-input" placeholder="Digite seu nome ou e-mail cadastrado" required autocomplete="username">
+        </div>
+
+        <div class="form-group mb-4">
+          <label for="login-vendedor-senha">Senha de Acesso *</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="login-vendedor-senha" placeholder="Digite sua senha" required autocomplete="current-password">
+            <button type="button" class="btn-toggle-password" onclick="window.toggleVisibilidadeSenha('login-vendedor-senha', this)" title="Ver/ocultar senha"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-action btn-primary w-100 btn-login-submit" id="btn-submit-vendedor">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></span> Entrar como Vendedor
+        </button>
+      </form>
+
+      <!-- Formulário de Login: Administrador -->
+      <form id="form-login-admin-novo" style="display: none;" onsubmit="event.preventDefault(); window.submeterLoginAdmin();">
+        <div class="form-group mb-3">
+          <label for="login-admin-usuario">Usuário</label>
+          <input type="text" id="login-admin-usuario" value="admin" readonly class="input-readonly">
+        </div>
+
+        <div class="form-group mb-4">
+          <label for="login-admin-senha">Senha de Administrador *</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="login-admin-senha" placeholder="Digite a senha de administrador" required autocomplete="current-password">
+            <button type="button" class="btn-toggle-password" onclick="window.toggleVisibilidadeSenha('login-admin-senha', this)" title="Ver/ocultar senha"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <small class="hint-inline">Acesso completo a configurações, matriz de custos, alíquotas e vendedores.</small>
+        </div>
+
+        <button type="submit" class="btn-action btn-primary w-100 btn-login-submit" id="btn-submit-admin">
+          <span class="icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> Entrar como Administrador
+        </button>
+      </form>
+
+      <div class="login-footer" id="login-footer-status">
+        <span class="status-dot" id="login-status-dot"></span> <span id="login-status-text">Servidor Vetra Ativo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editar Alíquota ICMS -->
+  <div id="modal-icms-estado" class="modal-overlay" style="display: none;">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <h3 id="modal-icms-titulo">Editar Alíquota de ICMS</h3>
+        <button class="btn-close" onclick="fecharModal('modal-icms-estado')">&times;</button>
+      </div>
+      <form id="form-icms-estado" onsubmit="event.preventDefault(); window.salvarIcmsEstadoAdmin();">
+        <input type="hidden" id="edit-icms-uf">
+        <div class="form-group mb-3">
+          <label for="edit-icms-nome">Estado:</label>
+          <input type="text" id="edit-icms-nome" disabled class="input-readonly">
+        </div>
+        <div class="form-group mb-3">
+          <label for="edit-icms-aliquota">Alíquota de ICMS (%) *</label>
+          <input type="number" id="edit-icms-aliquota" step="0.5" min="0" max="100" required>
+          <small class="hint-inline">Ex: 12.0 para 12%, 7.0 para 7%, 0.0 para isento/venda interna</small>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action btn-secondary" onclick="fecharModal('modal-icms-estado')">Cancelar</button>
+          <button type="submit" class="btn-action btn-primary"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Salvar Alíquota</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Menu Flutuante de Ações da Tabela de Orçamentos -->
+  <div id="menu-acoes-popover" class="menu-acoes-popover" role="menu"></div>
+
+  <!-- Modal Padrão de Confirmação, Alerta e Cópia Vetra -->
+  <div id="modal-sistema-vetra" class="vetra-dialog-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="vetra-dialog-titulo">
+    <div class="vetra-dialog-box">
+      <div class="vetra-dialog-header" id="vetra-dialog-header">
+        <div class="vetra-dialog-brand">
+          <div class="vetra-dialog-logo-badge">
+            <img src="/static/img/logo_icone.png" alt="Vetra" class="vetra-dialog-logo">
+          </div>
+          <div class="vetra-dialog-titles">
+            <span class="vetra-dialog-brand-tag">VETRA</span>
+            <h3 id="vetra-dialog-titulo">Confirmação</h3>
+          </div>
+        </div>
+        <button type="button" class="vetra-dialog-close" id="vetra-dialog-btn-fechar" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="vetra-dialog-body">
+        <div class="vetra-dialog-icon-wrap" id="vetra-dialog-icon-wrap"></div>
+        <div class="vetra-dialog-content">
+          <p id="vetra-dialog-mensagem" class="vetra-dialog-mensagem"></p>
+          <div id="vetra-dialog-copy-area" class="vetra-dialog-copy-area" style="display: none;">
+            <textarea id="vetra-dialog-textarea" class="vetra-dialog-textarea" readonly rows="6"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="vetra-dialog-footer" id="vetra-dialog-footer">
+        <button type="button" class="btn-action btn-outline" id="vetra-dialog-btn-cancelar">Cancelar</button>
+        <button type="button" class="btn-action btn-primary" id="vetra-dialog-btn-confirmar">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts/Notificações -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Script da Aplicação -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

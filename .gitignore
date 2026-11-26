@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# SQLite databases & journals
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Local configuration & secrets
+config_servidor.ini
+.env
+.env.*
+
+# Build / Packaging artifacts
+build/
+dist/
+*.exe
+*.spec
+
+# Logs, temporary exports & backups
+*.log
+servidor_log.txt
+*.pdf
+_BACKUP_*/
+backup_*/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

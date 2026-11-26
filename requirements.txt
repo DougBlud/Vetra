@@ -1,0 +1,5 @@
+# O servidor web e a API REST utilizam apenas a biblioteca padrão do Python 3.10+.
+# Nenhuma dependência externa é necessária para executar `python app.py`.
+
+# Dependência opcional apenas para execução do cliente desktop nativo (`app_client.py`):
+# pywebview>=5.0

@@ -1,0 +1,24 @@
+{
+  "name": "Vetra - Simulador de Orçamentos",
+  "short_name": "Vetra",
+  "description": "Sistema Comercial de Orçamentos e Gestão de Cotações de Rótulos",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "/static/img/app_logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/img/logo_icone.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
